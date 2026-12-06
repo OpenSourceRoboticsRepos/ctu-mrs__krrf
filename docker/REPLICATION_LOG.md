@@ -90,7 +90,8 @@ Lengths are in map units, and time [s] is the program's Final_Time (KRRF tree + 
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2024/repos/ctu-mrs__krrf
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ctu-mrs__krrf.git
+cd ctu-mrs__krrf
 docker build --progress=plain -t osrr/ctu-mrs__krrf:demo .
 docker run --rm --name osrr_krrf -v $PWD/out:/out osrr/ctu-mrs__krrf:demo            # benchmark, -e SEEDS=n
 docker run --rm --name osrr_krrf -v $PWD/out:/out osrr/ctu-mrs__krrf:demo maps/bigBT.tri targets/bigBT_50.txt 100001
