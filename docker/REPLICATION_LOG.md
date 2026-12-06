@@ -4,23 +4,23 @@ year: 2024
 repo: ctu-mrs__krrf
 url: https://github.com/ctu-mrs/krrf
 commit: 1019f73
-paper: KRRF: Kinodynamic Rapidly-Exploring Random Forest Algorithm for Multi-Goal Motion Planning
+paper: "KRRF: Kinodynamic Rapidly-Exploring Random Forest Algorithm for Multi-Goal Motion Planning"
 languages: C++, C (bundled LKH, Triangle), Python (plot scripts)
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh
 base_image: ubuntu:22.04
-gpu_required: no
+gpu_required: "no"
 data: bundled (maps/*.tri, targets/*.txt); RAPID 2.01 sources downloaded at build (~70 KB, pinned GitHub mirror)
-demo: mini-benchmark with the paper's parameters: car-like robot, 5 maps (potholes, bugtrap, bigBT, elkoMap, empty1600) x {5,20} targets x 3 seeds; KRRF forest + LKH TSP + guided tour; final-route PDF/PNG
+demo: "mini-benchmark with the paper's parameters: car-like robot, 5 maps (potholes, bugtrap, bigBT, elkoMap, empty1600) x {5,20} targets x 3 seeds; KRRF forest + LKH TSP + guided tour; final-route PDF/PNG"
 run_command: docker build --progress=plain -t osrr/ctu-mrs__krrf:demo . && docker run --rm --name osrr_krrf -v $PWD/out:/out osrr/ctu-mrs__krrf:demo
 result: partial
-result_detail: 30/30 multi-goal kinodynamic tours found (5 maps x {5,20} targets x 3 seeds), 0.04-3.6 s per instance, [demo] RESULT: PASS; bugtrap 50 targets also solved (4.3 s)
-fixes: RAPID 2.01 (not bundled, UNC download behind a request form) fetched from pinned public mirror vistalab/dwi-tools-source and .C renamed to .cc; created LKH SRC/OBJ dir missing from git; make CXX=g++ (no ccache); -amax set to max(10, 3 x #targets) since testing_KRRF.sh leaves it at 1 (always fails)
+result_detail: "30/30 multi-goal kinodynamic tours found (5 maps x {5,20} targets x 3 seeds), 0.04-3.6 s per instance, [demo] RESULT: PASS; bugtrap 50 targets also solved (4.3 s)"
+fixes: "RAPID 2.01 (not bundled, UNC download behind a request form) fetched from pinned public mirror vistalab/dwi-tools-source and .C renamed to .cc; created LKH SRC/OBJ dir missing from git; make CXX=g++ (no ccache); -amax set to max(10, 3 x #targets) since testing_KRRF.sh leaves it at 1 (always fails)"
 image_size: 1.41 GB
 build_minutes: 2
 work_minutes: 20
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
